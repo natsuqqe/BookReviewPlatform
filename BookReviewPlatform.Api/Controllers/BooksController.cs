@@ -144,29 +144,46 @@ public class BooksController : ControllerBase
         await _db.SaveChangesAsync();
 
         return CreatedAtAction(
-            nameof(GetById),
-            new { id = book.Id },
-            new { book.Id, book.Title });
+    nameof(GetById),
+    new { id = book.Id },
+    new
+    {
+        book.Id,
+        book.Title,
+        book.Author,
+        book.Genre,
+        book.PublicationYear,
+        book.Description
+    });
     }
 
     // PUT /api/books/1
     [Authorize(Roles = "Administrator")]
     [HttpPut("{id:int}")]
-    public async Task<IActionResult> Update(
-        int id, BookRequest request)
+public async Task<IActionResult> Update(
+    int id, BookRequest request)
+{
+    var book = await _db.Books.FindAsync(id);
+    if (book == null) return NotFound();
+
+    book.Title = request.Title;
+    book.Author = request.Author;
+    book.Genre = request.Genre;
+    book.PublicationYear = request.PublicationYear;
+    book.Description = request.Description;
+
+    await _db.SaveChangesAsync();
+
+    return Ok(new
     {
-        var book = await _db.Books.FindAsync(id);
-        if (book == null) return NotFound();
-
-        book.Title = request.Title;
-        book.Author = request.Author;
-        book.Genre = request.Genre;
-        book.PublicationYear = request.PublicationYear;
-        book.Description = request.Description;
-
-        await _db.SaveChangesAsync();
-        return NoContent();
-    }
+        book.Id,
+        book.Title,
+        book.Author,
+        book.Genre,
+        book.PublicationYear,
+        book.Description
+    });
+}
 
     // DELETE /api/books/1
     [Authorize(Roles = "Administrator")]

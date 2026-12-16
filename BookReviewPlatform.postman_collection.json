@@ -1,8 +1,8 @@
 {
   "info": {
     "_postman_id": "40713bc3-dc8e-4dab-b1e5-a3932914ede3",
-    "name": "Book Review Platform — Lab 1 REST API (24 requests)",
-    "description": "Collection for all 24 defined ASP.NET Core Web API methods (including 5 Comments endpoints). Run POST Login first to save JWT to collection variable token. Set loginEmail and loginPassword in Variables. For Comments, use an existing reviewId; POST automatically saves new commentId. GET methods are public; POST/PUT/DELETE comments require JWT. Run DELETE last. Local endpoint: http://localhost:5074 while Rider API is running.",
+    "name": "Book Review Platform — Lab 1 REST API (25 requests)",
+    "description": "Postman collection for 25 ASP.NET Core Web API requests, including the nested comments endpoint. Run POST Login first to obtain a JWT. Set loginPassword, registerPassword, and newUserPassword locally (do not share these values). GET endpoints are public where indicated; authorization applies to protected operations. For nested comments, use an existing matching book ID and review ID. Base URL: http://localhost:5074.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "60130517",
     "_collection_link": "https://go.postman.co/collection/60130517-40713bc3-dc8e-4dab-b1e5-a3932914ede3?source=collection_link"
@@ -30,7 +30,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"username\": \"newmember\",\n  \"email\": \"newmember@example.com\",\n  \"password\": \"MemberPassword123!\"\n}",
+              "raw": "{\n  \"username\": \"newmember\",\n  \"email\": \"newmember@example.com\",\n  \"password\": \"{{registerPassword}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -129,7 +129,7 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/books?page=1&pageSize=10",
+              "raw": "{{baseUrl}}/api/books?page=1&pageSize=10&genre=Technology",
               "host": [
                 "{{baseUrl}}"
               ],
@@ -153,8 +153,7 @@
                 },
                 {
                   "key": "genre",
-                  "value": "Dystopian",
-                  "disabled": true
+                  "value": "Technology"
                 },
                 {
                   "key": "author",
@@ -252,7 +251,7 @@
                 "books"
               ]
             },
-            "description": "Requires an Administrator token. Saves new Book ID for later requests."
+            "description": "Requires Administrator token. Returns 201 Created with all six book fields; saves new book ID."
           },
           "response": []
         },
@@ -290,7 +289,7 @@
                 "{{bookId}}"
               ]
             },
-            "description": "Requires Administrator token; returns 204 on success."
+            "description": "Requires Administrator token; returns 200 OK with updated book details."
           },
           "response": []
         },
@@ -655,7 +654,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"username\": \"postmantestuser\",\n  \"email\": \"postmantestuser@example.com\",\n  \"password\": \"TempPassword123!\"\n}",
+              "raw": "{\n  \"username\": \"postmantestuser\",\n  \"email\": \"postmantestuser@example.com\",\n  \"password\": \"{{newUserPassword}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -742,7 +741,7 @@
       ]
     },
     {
-      "name": "05 — Comments (5)",
+      "name": "05 — Comments (6)",
       "item": [
         {
           "name": "GET List comments (public; pagination/filtering)",
@@ -965,6 +964,29 @@
             }
           },
           "response": []
+        },
+        {
+          "name": "GET Comments for Book Review (nested endpoint)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/books/1/reviews/1/comments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "books",
+                "1",
+                "reviews",
+                "1",
+                "comments"
+              ]
+            },
+            "description": "Public nested endpoint. Example bookId=1 and reviewId=1; change to existing related IDs when testing. Returns 404 if review does not belong to book."
+          },
+          "response": []
         }
       ],
       "description": "Comments on reviews. Requires existing reviewId. POST/PUT/DELETE use JWT from collection-level Authorization; GET is public. Run DELETE last."
@@ -1020,6 +1042,14 @@
     {
       "key": "commentId",
       "value": "2"
+    },
+    {
+      "key": "registerPassword",
+      "value": ""
+    },
+    {
+      "key": "newUserPassword",
+      "value": ""
     }
   ]
 }

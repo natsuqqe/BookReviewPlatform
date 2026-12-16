@@ -74,6 +74,61 @@ public class CommentsController : ControllerBase
         return Ok(new { total, page, pageSize, comments });
     }
 
+
+    // GET /api/books/13/reviews/16/comments
+    [HttpGet("/api/books/{bookId:int}/reviews/{reviewId:int}/comments")]
+    public async Task<IActionResult> GetCommentsForBookReview(
+        int bookId,
+        int reviewId,
+        int page = 1,
+        int pageSize = 10)
+    {
+        var reviewExists = await _db.Reviews.AnyAsync(r =>
+            r.Id == reviewId && r.BookId == bookId);
+
+        if (!reviewExists)
+            return NotFound(new
+            {
+                message = "Review not found for this book"
+            });
+
+        page = Math.Max(1, page);
+        pageSize = Math.Clamp(pageSize, 1, 100);
+
+        var query = _db.Comments
+            .AsNoTracking()
+            .Where(c => c.ReviewId == reviewId);
+
+        var total = await query.CountAsync();
+
+        var comments = await query
+            .OrderByDescending(c => c.CreatedAt)
+            .ThenByDescending(c => c.Id)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .Select(c => new
+            {
+                c.Id,
+                c.ReviewId,
+                c.UserId,
+                Username = c.User.Username,
+                c.Content,
+                c.CreatedAt
+            })
+            .ToListAsync();
+
+        return Ok(new
+        {
+            bookId,
+            reviewId,
+            total,
+            page,
+            pageSize,
+            comments
+        });
+    }
+
+
     // GET /api/comments/1
     [HttpGet("{id:int}")]
     public async Task<IActionResult> GetById(int id)
