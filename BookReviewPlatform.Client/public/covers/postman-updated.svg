@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900">
+  <title>Postman API Test Book - Updated by Lab One Test Author</title>
+  <defs>
+    <pattern id="stripes" patternUnits="userSpaceOnUse" width="12" height="12"
+             patternTransform="rotate(26.565)">
+      <path d="M0 3H12" stroke="#f5eaca" stroke-width="4"/>
+    </pattern>
+    <g id="step">
+      <path d="M0 0l-51 25.5v31L178 171V140L229 114.5Z" fill="#122d42"/>
+      <path d="M0 0l229 114.5 -51 25.5 -229 -114.5Z" fill="#f5eaca"/>
+      <path d="M-51 25.5L178 140v31L-51 56.5Z" fill="url(#stripes)"/>
+    </g>
+  </defs>
+  <rect width="600" height="900" fill="#122d42"/>
+  <g fill="#f5eaca" font-family="Arial Black, Arial, sans-serif" font-weight="900"
+     font-size="112" letter-spacing="-7">
+    <text x="39" y="122" textLength="500" lengthAdjust="spacingAndGlyphs">Postman</text>
+    <text x="39" y="219" textLength="461" lengthAdjust="spacingAndGlyphs">API Test</text>
+    <text x="39" y="316" textLength="291" lengthAdjust="spacingAndGlyphs">Book</text>
+    <text x="342" y="316" fill="#ff6741" font-size="44" letter-spacing="-2"
+          textLength="217" lengthAdjust="spacingAndGlyphs">- Updated</text>
+  </g>
+  <text x="47" y="377" fill="#f5eaca" font-family="Arial, sans-serif"
+        font-weight="700" font-size="29" letter-spacing="3">LAB ONE TEST AUTHOR</text>
+  <circle cx="384" cy="636" r="195" fill="#fb552c"/>
+  <g transform="translate(250 470)">
+    <use href="#step"/>
+    <use href="#step" x="-51" y="56.5"/>
+    <use href="#step" x="-102" y="113"/>
+    <use href="#step" x="-153" y="169.5"/>
+    <use href="#step" x="-204" y="226"/>
+    <use href="#step" x="-255" y="282.5"/>
+    <use href="#step" x="-306" y="339"/>
+    <use href="#step" x="-357" y="395.5"/>
+  </g>
+</svg>

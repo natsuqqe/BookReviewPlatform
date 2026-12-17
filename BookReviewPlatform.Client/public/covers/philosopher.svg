@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900">
+  <title>Harry Potter and the Philosopher’s Stone by J.K. Rowling</title>
+  <defs>
+    <radialGradient id="sky" cx="48%" cy="59%" r="62%">
+      <stop stop-color="#435888"/>
+      <stop offset=".54" stop-color="#202d61"/>
+      <stop offset="1" stop-color="#0b1130"/>
+    </radialGradient>
+    <linearGradient id="brass" x2=".8" y2="1">
+      <stop stop-color="#ac6f32"/>
+      <stop offset=".24" stop-color="#f8d782"/>
+      <stop offset=".38" stop-color="#ffecaa"/>
+      <stop offset=".53" stop-color="#bb7730"/>
+      <stop offset=".7" stop-color="#f4c864"/>
+      <stop offset=".8" stop-color="#fff0b0"/>
+      <stop offset="1" stop-color="#b37534"/>
+    </linearGradient>
+    <linearGradient id="ivory" x2=".1" y2="1">
+      <stop stop-color="#f4d390"/>
+      <stop offset=".45" stop-color="#fff7d4"/>
+      <stop offset="1" stop-color="#ffe4a0"/>
+    </linearGradient>
+    <path id="spark" d="M0 -21Q1 -2 14 0Q1 2 0 21Q-1 2 -14 0Q-1 -2 0 -21"/>
+    <g id="star">
+      <use href="#spark"/>
+      <use href="#spark" transform="rotate(45) scale(.65)"/>
+    </g>
+    <pattern id="stars" width="177" height="163" patternUnits="userSpaceOnUse" fill="#ffe1a0">
+      <circle cx="8" cy="33" r="1.7"/>
+      <circle cx="70" cy="13" r="1.3"/>
+      <circle cx="103" cy="150" r="2.1"/>
+      <circle cx="66" cy="98" r="1.6"/>
+      <circle cx="29" cy="131" r="1.3"/>
+      <circle cx="117" cy="59" r="1.4"/>
+      <circle cx="169" cy="115" r="1.1"/>
+      <use href="#spark" transform="translate(145 85) scale(.28)"/>
+      <use href="#spark" transform="translate(45 52) scale(.2)"/>
+    </pattern>
+    <g id="leaf" fill="url(#brass)">
+      <path d="M0 0Q-13 -21 3 -40Q14 -14 0 0"/>
+      <path d="M0 0Q-2 -15 3 -34" fill="none" stroke="#67431e" stroke-width="1.3"/>
+    </g>
+    <g id="bough">
+      <path d="M21 21Q54 51 142 47Q182 46 206 20M44 40Q82 50 86 82M96 48Q134 42 129 20"
+            fill="none" stroke="#eac475" stroke-width="2.4"/>
+      <use href="#leaf" transform="translate(33 30) rotate(106) scale(.8)"/>
+      <use href="#leaf" transform="translate(68 43) rotate(57) scale(.96)"/>
+      <use href="#leaf" transform="translate(77 53) rotate(125) scale(.72)"/>
+      <use href="#leaf" transform="translate(97 49) rotate(117) scale(.86)"/>
+      <use href="#leaf" transform="translate(102 46) rotate(26) scale(.71)"/>
+      <use href="#leaf" transform="translate(132 48) rotate(108) scale(.65)"/>
+      <use href="#leaf" transform="translate(145 46) rotate(52) scale(.87)"/>
+      <circle cx="89" cy="83" r="4" fill="#f3cd73"/>
+    </g>
+    <g id="corner">
+      <use href="#bough"/>
+      <use href="#bough" transform="matrix(0 1 1 0 0 0)"/>
+      <use href="#leaf" transform="translate(40 40) rotate(135) scale(1.05)"/>
+      <path d="M20 200Q27 90 91 89Q90 27 200 20" fill="none" stroke="#c79752" stroke-width="1.5"/>
+    </g>
+    <g id="scale">
+      <path d="M0 -161L6 -153L0 -145L-6 -153Z" fill="#f1ca73"/>
+      <path d="M16 -157L15 -149M33 -155L31 -147M49 -151L46 -143M64 -145L61 -138"
+            stroke="#e3b764" stroke-width="2.6"/>
+    </g>
+    <g id="quarter">
+      <use href="#scale"/>
+      <use href="#scale" transform="rotate(30)"/>
+      <use href="#scale" transform="rotate(60)"/>
+      <path d="M0 -138V0H138M138 0Q92 -40 0 -138Q40 -92 138 0Z" fill="none" stroke="#dcaf5c" stroke-width="1.3"/>
+    </g>
+    <g id="orbit" fill="none" stroke="#ebbe6a">
+      <ellipse rx="254" ry="64" stroke-width="5"/>
+      <ellipse rx="265" ry="72" stroke-width="1.5"/>
+      <circle cx="208" cy="37" r="10" fill="#192855" stroke-width="3"/>
+      <circle cx="-247" cy="15" r="8" fill="#fcd478"/>
+    </g>
+    <clipPath id="near">
+      <rect x="-270" width="540" height="90"/>
+    </clipPath>
+  </defs>
+  <rect width="600" height="900" fill="url(#sky)"/>
+  <rect x="22" y="376" width="556" height="409" fill="url(#stars)" opacity=".64"/>
+  <g fill="none" stroke="#d7a860">
+    <rect x="14" y="14" width="572" height="872" stroke-width="3"/>
+    <rect x="21" y="21" width="558" height="858"/>
+  </g>
+  <use href="#corner"/>
+  <use href="#corner" transform="translate(600 0) scale(-1 1)"/>
+  <use href="#corner" transform="translate(0 900) scale(1 -1)"/>
+  <use href="#corner" transform="translate(600 900) scale(-1)"/>
+  <g fill="#f4cf80">
+    <use href="#star" transform="translate(300 61) scale(1.48)"/>
+    <path d="M161 61l107 -2 14 2 -14 2ZM439 61l-107 -2 -14 2 14 2Z"/>
+    <path d="M110 202l101 -1 9 -5 9 6 -9 6 -9 -5ZM490 202l-101 -1 -9 -5 -9 6 9 6 9 -5Z"/>
+    <use href="#spark" transform="translate(130 333) scale(.9)"/>
+    <use href="#spark" transform="translate(470 333) scale(.9)"/>
+  </g>
+  <g font-family="Georgia, Times New Roman, serif" fill="url(#ivory)" text-anchor="middle">
+    <text x="300" y="163" font-size="87" letter-spacing="-3" textLength="448" lengthAdjust="spacingAndGlyphs">Harry Potter</text>
+    <text x="300" y="213" font-size="36" font-style="italic">and the</text>
+    <text x="300" y="282" font-size="78" letter-spacing="-3" textLength="485" lengthAdjust="spacingAndGlyphs">Philosopher’s</text>
+    <text x="300" y="362" font-size="94" letter-spacing="-2">Stone</text>
+    <text x="300" y="832" font-size="48" letter-spacing="2">J.K. Rowling</text>
+  </g>
+  <g fill="#f8d47d">
+    <path d="M52 401L105 437L158 388L182 437M430 761L505 695L534 708L559 645" fill="none" stroke="#d4ab63" stroke-width="1.6"/>
+    <use href="#star" transform="translate(105 437) scale(1.25)"/>
+    <use href="#star" transform="translate(505 695) scale(.96)"/>
+    <use href="#star" transform="translate(457 418) scale(1.35)"/>
+    <use href="#star" transform="translate(140 742) scale(1.14)"/>
+    <use href="#spark" transform="translate(74 569) scale(.8)"/>
+    <use href="#spark" transform="translate(522 600) scale(.9)"/>
+    <circle cx="52" cy="401" r="5"/>
+    <circle cx="158" cy="388" r="5"/>
+    <circle cx="182" cy="437" r="4"/>
+    <circle cx="430" cy="761" r="5"/>
+    <circle cx="534" cy="708" r="5"/>
+    <circle cx="559" cy="645" r="4"/>
+  </g>
+  <g transform="translate(300 595)">
+    <use href="#orbit" transform="rotate(-26)"/>
+    <circle cy="-193" r="20" fill="none" stroke="#e1ae5e" stroke-width="6"/>
+    <path d="M-21 -159L-13 -181H13L21 -159Z" fill="url(#brass)"/>
+    <circle r="169" fill="url(#brass)"/>
+    <circle r="162" fill="#142348"/>
+    <circle r="141" fill="none" stroke="#e2bb63" stroke-width="6"/>
+    <circle r="135" fill="url(#stars)" stroke="#d7aa5a" stroke-width="1.5"/>
+    <use href="#quarter"/>
+    <use href="#quarter" transform="rotate(90)"/>
+    <use href="#quarter" transform="rotate(180)"/>
+    <use href="#quarter" transform="rotate(270)"/>
+    <circle r="110" stroke="#ddb55e" fill="none" stroke-dasharray="2 6" stroke-width="4"/>
+    <path d="M14 -100A101 101 0 1 0 99 30A93 93 0 0 1 14 -100Z" fill="url(#brass)"/>
+    <path d="M-18 -90A92 92 0 0 0 84 39M-26 -80A84 84 0 0 0 73 49" stroke="#9e6128" fill="none" stroke-width="2"/>
+    <g fill="#ffe392">
+      <use href="#star" transform="translate(41 -39) scale(1.76)"/>
+      <use href="#spark" transform="translate(74 -55) scale(.59)"/>
+      <use href="#spark" transform="translate(77 -16) scale(.38)"/>
+    </g>
+    <use href="#orbit" transform="rotate(-26)" clip-path="url(#near)"/>
+  </g>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900">
+  <title>Postman API Test Book by Lab One Test Author</title>
+  <defs>
+    <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse">
+      <path d="M0 2H9" stroke="#132e45" stroke-width="4"/>
+    </pattern>
+    <clipPath id="planet">
+      <circle r="198"/>
+    </clipPath>
+    <path id="star" d="M0 -22Q2 -2 17 0Q2 2 0 22Q-2 2 -17 0Q-2 -2 0 -22"/>
+    <g id="orbit" fill="none" stroke="#132e45">
+      <ellipse rx="348" ry="76" stroke-width="9"/>
+      <ellipse rx="376" ry="91" stroke-width="4"/>
+      <ellipse rx="405" ry="108" stroke-width="3"/>
+      <ellipse rx="434" ry="126" stroke-width="2"/>
+      <ellipse rx="464" ry="146" stroke-width="2"/>
+    </g>
+    <clipPath id="front">
+      <rect x="-470" width="940" height="160"/>
+    </clipPath>
+  </defs>
+  <rect width="600" height="900" fill="#faefd6"/>
+  <g fill="#132e45" font-family="Arial Black, Arial, sans-serif" font-weight="900"
+     font-size="112" letter-spacing="-7">
+    <text x="39" y="122" textLength="500" lengthAdjust="spacingAndGlyphs">Postman</text>
+    <text x="39" y="219" textLength="461" lengthAdjust="spacingAndGlyphs">API Test</text>
+    <text x="39" y="316" textLength="291" lengthAdjust="spacingAndGlyphs">Book</text>
+  </g>
+  <text x="47" y="377" fill="#c73a1b" font-family="Arial, sans-serif"
+        font-weight="700" font-size="29" letter-spacing="3">LAB ONE TEST AUTHOR</text>
+  <g fill="#132e45">
+    <use href="#star" transform="translate(82 497) scale(1.35)"/>
+    <use href="#star" transform="translate(132 461) scale(.58)"/>
+    <use href="#star" transform="translate(513 802) scale(.93)"/>
+    <circle cx="488" cy="749" r="4"/>
+    <circle cx="71" cy="562" r="4"/>
+    <circle cx="538" cy="392" r="10" fill="#ef4b24"/>
+  </g>
+  <g transform="translate(300 644) rotate(-27)">
+    <use href="#orbit"/>
+    <circle r="198" fill="#ef4b24"/>
+    <g clip-path="url(#planet)">
+      <circle r="198" fill="url(#hatch)"/>
+      <circle cx="-11" cy="-85" r="204" fill="#ef4b24"/>
+    </g>
+    <use href="#orbit" clip-path="url(#front)"/>
+    <circle cx="-288" cy="43" r="33" fill="#132e45"/>
+    <circle cx="256" cy="-80" r="25" fill="#132e45"/>
+  </g>
+</svg>
